@@ -1,0 +1,17 @@
+
+{
+    "timestamp": "2026-12-08T11:30:00Z",
+    "rule": {
+        "id": "5713",
+        "description": "Connection to suspicious destination IP",
+        "level": 7
+    },
+    "agent": {
+        "id": "001",
+        "name": "Ubuntu-Server"
+    },
+    "data": {
+        "srcip": "192.168.1.20",
+        "dstip": "203.0.113.10"
+    }
+}

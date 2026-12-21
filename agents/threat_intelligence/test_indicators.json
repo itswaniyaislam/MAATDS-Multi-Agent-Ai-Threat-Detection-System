@@ -1,0 +1,11 @@
+
+{
+    "suspicious_ips": [
+        "203.0.113.10",
+        "198.51.100.25"
+    ],
+    "suspicious_domains": [
+        "malicious-example.test",
+        "phishing-example.test"
+    ]
+}
