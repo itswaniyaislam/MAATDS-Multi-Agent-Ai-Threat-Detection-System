@@ -11,16 +11,35 @@ def load_indicators():
 
     indicator_file = BASE_DIR / "threat_intelligence" / "test_indicators.json"
 
+    if not indicator_file.exists():
+        raise FileNotFoundError(
+            f"Threat intelligence file not found: {indicator_file}"
+        )
+
     with open(indicator_file, "r", encoding="utf-8") as file:
-        return json.load(file)
+        indicators = json.load(file)
+
+    if not isinstance(indicators, dict):
+        raise ValueError("Threat intelligence must be a JSON object.")
+
+    return indicators
 
 
 def process_alert(alert, indicators):
     """Extract alert information and match threat indicators."""
 
+    if not isinstance(alert, dict):
+        raise ValueError("Alert must be a dictionary.")
+
+    if not isinstance(indicators, dict):
+        raise ValueError("Indicators must be a dictionary.")
+
     rule = alert.get("rule") or {}
     agent = alert.get("agent") or {}
     data = alert.get("data") or {}
+
+    if not all(isinstance(item, dict) for item in [rule, agent, data]):
+        raise ValueError("Rule, agent and data must be JSON objects.")
 
     source_ip = data.get("srcip")
     destination_ip = data.get("dstip")

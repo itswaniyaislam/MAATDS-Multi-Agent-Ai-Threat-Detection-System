@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from detection_agent.alert_processor import (
+from agents.detection_agent.alert_processor import (
     process_alert,
     load_indicators
 )
@@ -12,10 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def investigate_alert(alert):
-    """
-    Investigate a processed security alert
-    and prepare an investigation summary.
-    """
+    """Investigate a processed security alert."""
 
     threat_data = alert.get("threat_intelligence", {})
 
@@ -56,7 +53,7 @@ def investigate_alert(alert):
     if not alert.get("agent_name"):
         missing_context.append("Agent identification")
 
-    investigation = {
+    return {
         "alert_id": alert.get("rule_id"),
         "investigation_status": (
             "requires_analyst_review"
@@ -83,18 +80,14 @@ def investigate_alert(alert):
         "additional_context_required": missing_context
     }
 
-    return investigation
-
 
 def main():
-
     sample_file = BASE_DIR / "samples" / "sample_alert.json"
 
     with open(sample_file, "r", encoding="utf-8") as file:
         raw_alert = json.load(file)
 
     indicators = load_indicators()
-
     processed_alert = process_alert(raw_alert, indicators)
 
     result = investigate_alert(processed_alert)

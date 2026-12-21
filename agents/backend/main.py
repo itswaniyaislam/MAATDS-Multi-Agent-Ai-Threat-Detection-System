@@ -2,7 +2,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from pipeline import run_maatds_pipeline
+from agents.pipeline import run_maatds_pipeline
 
 
 app = FastAPI(
