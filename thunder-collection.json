@@ -1,0 +1,101 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "MAATDS API",
+  "dateExported": "2026-12-18T00:00:00.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "maatds-health",
+      "colId": "maatds-api",
+      "name": "Health",
+      "url": "http://localhost:4000/api/health",
+      "method": "GET",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "maatds-login",
+      "colId": "maatds-api",
+      "name": "Login",
+      "url": "http://localhost:4000/api/auth/login",
+      "method": "POST",
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\"email\":\"admin@maatds.local\",\"password\":\"<set-from-env>\"}"
+      },
+      "tests": []
+    },
+    {
+      "_id": "maatds-list-scenarios",
+      "colId": "maatds-api",
+      "name": "List simulator scenarios",
+      "url": "http://localhost:4000/api/simulate/scenarios",
+      "method": "GET",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "maatds-brute-force",
+      "colId": "maatds-api",
+      "name": "Run brute-force scenario",
+      "url": "http://localhost:4000/api/simulate/brute_force_ssh",
+      "method": "POST",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "params": [],
+      "body": { "type": "json", "raw": "{}" },
+      "tests": []
+    },
+    {
+      "_id": "maatds-alerts",
+      "colId": "maatds-api",
+      "name": "List alerts",
+      "url": "http://localhost:4000/api/alerts?page=1&limit=20",
+      "method": "GET",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "params": [
+        { "name": "page", "value": "1" },
+        { "name": "limit", "value": "20" }
+      ],
+      "tests": []
+    },
+    {
+      "_id": "maatds-incidents",
+      "colId": "maatds-api",
+      "name": "List incidents",
+      "url": "http://localhost:4000/api/incidents?page=1&limit=20",
+      "method": "GET",
+      "headers": [
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "params": [
+        { "name": "page", "value": "1" },
+        { "name": "limit", "value": "20" }
+      ],
+      "tests": []
+    },
+    {
+      "_id": "maatds-scanner",
+      "colId": "maatds-api",
+      "name": "Scan allowlisted target",
+      "url": "http://localhost:4000/api/scans",
+      "method": "POST",
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" },
+        { "name": "Authorization", "value": "Bearer {{token}}" }
+      ],
+      "params": [],
+      "body": { "type": "json", "raw": "{\"target\":\"<exact-SCAN_ALLOWLIST-entry>\"}" },
+      "tests": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<integration>
+  <name>custom-maatds-integration</name>
+  <hook_url>http://127.0.0.1:4000/api/ingest/wazuh</hook_url>
+  <api_key>replace-with-INGEST_API_KEY</api_key>
+  <alert_format>json</alert_format>
+  <level>3</level>
+</integration>

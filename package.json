@@ -1,0 +1,46 @@
+{
+  "name": "maatds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "vite --host 0.0.0.0",
+    "dev:api": "node --watch backend/src/server.js",
+    "build": "vite build",
+    "test": "vitest run --coverage --passWithNoTests",
+    "seed": "node backend/src/scripts/seed.js",
+    "simulate": "node backend/src/scripts/simulate.js",
+    "demo": "node backend/src/scripts/demo.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "node-cron": "^4.6.0",
+    "p-queue": "^10.0.0",
+    "pdfkit": "^0.21.0",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^9.1.2",
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2",
+    "vite": "^6.2.2",
+    "vitest": "^5.1.2"
+  }
+}

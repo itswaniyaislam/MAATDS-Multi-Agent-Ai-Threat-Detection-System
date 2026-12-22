@@ -1,67 +1,48 @@
-# MAATDS – Multi-Agent AI Threat Detection System
+# MAATDS
 
-## 1. Project Overview
-MAATDS is a centralized security monitoring and threat analysis system designed for small organizations with limited cybersecurity resources. It integrates security tools with AI agents to help analysts detect, investigate, and assess potential threats through a single dashboard.
+MAATDS is a local SOC-dashboard prototype. It ingests Wazuh, syslog, CloudTrail, and simulated events; normalizes and stores them in MongoDB; and runs deterministic detection, investigation, risk, and response-recommendation agents. Analysts remain in control: recommendations require an explicit decision and approved actions are simulated only.
 
-## 2. Project Objectives
-- Provide centralized security monitoring.
-- Collect and organize security alerts.
-- Investigate alerts using relevant logs and evidence.
-- Analyze threat severity and risk levels.
-- Identify potential false positives.
-- Recommend response actions to support security analysts.
+## Requirements
 
-## 3. Main Modules
+- Node.js 20.19 or newer
+- npm
+- MongoDB (or Docker Compose)
 
-**Frontend Development**
-- Develop the SOC dashboard.
-- Display alerts, incidents, and risk analysis.
-- Provide case management and reporting interfaces.
+## Start locally
 
-**Backend Development**
-- Develop REST APIs.
-- Manage data exchange between system components.
-- Handle authentication, alerts, and cases.
+1. Copy `.env.example` to `.env`; replace the JWT secret and all seed passwords with unique values.
+2. Start MongoDB with `docker compose -f database/docker-compose.yml up -d`.
+3. Install packages with `npm install`.
+4. Seed the demo users and endpoint agents with `npm run seed`.
+5. Start Vite and the API together with `npm run dev`, then open `http://localhost:5173`.
 
-**Wazuh Integration**
-- Configure Wazuh for security monitoring.
-- Review and configure detection rules.
-- Collect and integrate security alerts.
+The API listens on port 4000 by default; Vite proxies `/api` requests to it. Sign in with the admin email and password configured in `.env`. For a ready-made demo sequence, start the app and run `npm run demo` in another terminal. `npm run simulate -- <scenario>` runs one scenario from the CLI.
 
-**Multi-Agent AI System**
-- **Detection Agent:** Processes and identifies suspicious alerts.
-- **Investigation Agent:** Collects evidence and investigates alerts.
-- **Risk Analysis Agent:** Evaluates threat severity and possible false positives.
-- **Response Agent:** Recommends actions for analyst approval.
+## Scripts
 
-## 4. Technology Stack
-- **Frontend:** React.js, Material UI
-- **Backend:** Node.js, Express.js
-- **AI Agents:** Python, FastAPI, LLM API
-- **Security Monitoring:** Wazuh
-- **Database:** PostgreSQL
-- **Deployment:** Docker
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Run the Vite frontend and API together |
+| `npm run dev:web` / `npm run dev:api` | Run either development server |
+| `npm run build` | Build the frontend for production |
+| `npm test` | Run Vitest and generate coverage |
+| `npm run seed` | Upsert the three demo users and four Wazuh endpoints |
+| `npm run simulate -- brute_force_ssh` | Submit one simulator scenario |
+| `npm run demo` | Seed, authenticate, and submit the demo scenarios |
 
-## 5. Team Responsibilities
-- **Ayesha – Frontend Development**
-- **Noman – Backend Development**
-- **Dua – Wazuh Configuration and Security Integration**
-- **Waniya – AI Agent Development and Integration**
+`LLM_PROVIDER=none`, `WAZUH_MODE=mock`, and `SCANNER_MODE=mock` are the default demo modes. External LLM, Wazuh, and scanner integrations are optional. See [docs/DEMO.md](./docs/DEMO.md) for a walkthrough and [docs/API.md](./docs/API.md) for route details.
 
-## 6. System Workflow
-1. Collect security alerts from integrated tools.
-2. Process and organize incoming alerts.
-3. Investigate alerts using AI agents.
-4. Analyze threat severity and risk.
-5. Generate recommended response actions.
-6. Display findings on the SOC dashboard.
-7. Allow analysts to review and approve or reject recommendations.
+## Operational safety
 
-## 7. Project Scope
-The system focuses on centralized security monitoring, alert investigation, risk analysis, and analyst-assisted response. Potential integrations include Wazuh, Suricata, and AWS CloudTrail, depending on project feasibility.
+- AI results are advisory; no AI output can execute a shell command.
+- Recommendation execution is limited to simulated local effects, marked `simulated: true`.
+- Scans are denied unless the exact target is listed in `SCAN_ALLOWLIST`. Live Nuclei use is opt-in.
+- Use strong, private secrets and restrict network access before exposing this prototype beyond localhost.
 
-## 8. Project Status
-**Currently Under Development**
+## Project notes
 
-## 9. Important Note
-MAATDS is designed to assist security analysts, not replace their decisions. Response actions will require analyst review and approval; the system will not automatically block or remediate threats.
+- [Architecture](./docs/ARCHITECTURE.md)
+- [API reference](./docs/API.md)
+- [Demo guide](./docs/DEMO.md)
+- [Handover and known limits](./docs/HANDOVER.md)
+- [Build progress](./docs/BUILD_PROGRESS.md)
